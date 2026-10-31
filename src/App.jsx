@@ -588,7 +588,9 @@ function App() {
             <div className="services-intro">
               <div>
                 <p className="eyebrow dark">Our services</p>
-                <h2>Everything your brand needs to make its next digital move.</h2>
+                <TypewriterText>
+                  Everything your brand needs to make its next digital move.
+                </TypewriterText>
               </div>
               <p className="services-intro-copy">
                 From the first design decision to launch and ongoing growth, bring your digital work together with one collaborative team.
@@ -647,7 +649,7 @@ function App() {
           <div className="container">
             <div className="section-head center">
               <p className="eyebrow dark">Our clients</p>
-              <h2>Good work starts with good partnerships.</h2>
+              <TypewriterText>Good work starts with good partnerships.</TypewriterText>
               <p>We’re proud to support these brands with thoughtful digital work.</p>
             </div>
 
@@ -669,7 +671,9 @@ function App() {
           <div className="container">
             <div className="section-head center">
               <p className="eyebrow dark">Why choose us</p>
-              <h2>We combine professional execution with practical business understanding.</h2>
+              <TypewriterText>
+                We combine professional execution with practical business understanding.
+              </TypewriterText>
             </div>
 
             <div className="reasons-grid">
@@ -690,7 +694,9 @@ function App() {
           <div className="container">
             <div className="section-head center">
               <p className="eyebrow dark">Our process</p>
-              <h2>A clear, collaborative delivery process from planning to ongoing support.</h2>
+              <TypewriterText as="h2">
+                A clear, collaborative delivery process from planning to ongoing support.
+              </TypewriterText>
             </div>
 
             <div className="process-grid">
@@ -709,7 +715,7 @@ function App() {
           <div className="container">
             <div className="section-head center narrow reveal-on-scroll">
               <p className="eyebrow dark">FAQ</p>
-              <h2>Common questions about our services and process.</h2>
+              <TypewriterText>Common questions about our services and process.</TypewriterText>
             </div>
 
             <div className="faq-list">
@@ -736,7 +742,7 @@ function App() {
           <div className="container contact-grid">
             <div className="contact-copy reveal-on-scroll">
               <p className="eyebrow dark">Let's talk</p>
-              <h2>Tell us about your next digital project.</h2>
+              <TypewriterText>Tell us about your next digital project.</TypewriterText>
               <p>
                 Whether you need a premium website, a custom MERN stack platform, or ongoing digital support, ATITECH is ready to help you build with confidence.
               </p>
