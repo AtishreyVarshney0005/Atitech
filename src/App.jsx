@@ -846,7 +846,12 @@ function App() {
                   key={client.serial}
                   style={{ transitionDelay: `${index * 50}ms` }}
                 >
-                  <img src={client.image} alt={`Client ${client.serial} logo`} loading="lazy" />
+                  <img
+                    className={client.serial === 26 ? 'client-logo-image--padded' : undefined}
+                    src={client.image}
+                    alt={`Client ${client.serial} logo`}
+                    loading="lazy"
+                  />
                 </div>
               ))}
             </div>

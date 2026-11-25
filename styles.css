@@ -2277,7 +2277,7 @@ button:disabled {
   }
 
   .client-logo-card:nth-last-child(2) {
-    grid-column: auto;
+    grid-column: span 2;
   }
 
   .client-logo-card:last-child {
@@ -2288,6 +2288,11 @@ button:disabled {
 
   .client-logo-card img {
     height: 90px;
+  }
+
+  .client-logo-card img.client-logo-image--padded {
+    object-fit: cover;
+    object-position: center 35%;
   }
 
   .testimonial-card {
