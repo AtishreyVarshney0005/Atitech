@@ -14,6 +14,12 @@ import clientLogo22 from '../assets/Logo/22.jpg';
 import clientLogo23 from '../assets/Logo/23.jpg';
 import clientLogo24 from '../assets/Logo/24.jpg';
 import clientLogo25 from '../assets/Logo/25.jpg';
+import clientLogo26 from '../assets/Logo/26.jpeg';
+import clientLogo27 from '../assets/Logo/27.jpeg';
+
+const whatsappUrl = `https://wa.me/916395804360?text=${encodeURIComponent(
+  'Hello Sir/Ma’am, I’m looking to get a professional website developed for my business. Could you please share your packages, pricing, and development process? Thank you.',
+)}`;
 
 const services = [
   {
@@ -105,6 +111,77 @@ const clientLogos = [
   { serial: 23, image: clientLogo23 },
   { serial: 24, image: clientLogo24 },
   { serial: 25, image: clientLogo25 },
+  { serial: 26, image: clientLogo26 },
+  { serial: 27, image: clientLogo27 },
+];
+
+const testimonials = [
+  {
+    quote:
+      'Working with ATITECH INNOVATION has been a transformative experience for our business. Their technical expertise, proactive approach and commitment to delivering tailored solutions helped us overcome challenges and improve operational efficiency.',
+    name: 'Rahul Sharma',
+    role: 'Founder - Cargotrip by Prashar Road Carriers Pvt Ltd.',
+  },
+  {
+    quote:
+      'ATITECH INNOVATION consistently exceeded our expectations with their professionalism and efficiency. They understood our requirements, delivered tailored solutions and maintained exceptional reliability throughout the engagement.',
+    name: 'Dr. Neeraj Singhal',
+    role: 'Founder - Kalco',
+  },
+  {
+    quote:
+      'What stood out about ATITECH INNOVATION was their team’s professionalism and collaborative approach. They listened carefully, understood our challenges and worked closely with us to deliver a solution that truly matched our expectations.',
+    name: 'Akhilesh Reddy',
+    role: 'Founder - RPPL',
+  },
+  {
+    quote:
+      'ATITECH INNOVATION delivered a well-tailored solution that perfectly aligned with our business needs. Their team was professional, technically strong and highly responsive from understanding our requirements to final delivery.',
+    name: 'Francisco J. Pérez',
+    role: 'Founder - FDX',
+  },
+  {
+    quote:
+      'Our experience with ATITECH INNOVATION was excellent from start to finish. They understood our digital requirements and provided the right solution for our business, with timely delivery and continued support.',
+    name: 'Vikas Kanwar',
+    role: 'CEO - The Sunshine Immigration Consultancy',
+  },
+  {
+    quote:
+      'ATITECH INNOVATION combines reliable technology solutions with a genuinely supportive team. They took the time to understand our challenges, recommended an effective approach and delivered the project on schedule.',
+    name: 'Chris',
+    role: 'Founder - Seymour Management & Family Office',
+  },
+  {
+    quote:
+      'Working with ATITECH INNOVATION was a game-changer for our business. Their expertise and dedication helped us achieve remarkable results. I highly recommend them to anyone looking for top-notch service',
+    name: 'Praveen Shetty',
+    role: '',
+  },
+  {
+    quote:
+      "ATITECH INNOVATION's professionalism and efficiency surpassed our expectations, understanding our needs exceptionally well. Rarely do we find such a reliable partner in today's market. Their dedication sets them apart.",
+    name: 'Swatee Agrawal',
+    role: 'Founder - Piaah.com',
+  },
+  {
+    quote:
+      "Choosing ATITECH INNOVATION was one of the best decisions we made. Their team's creativity and strategic approach transformed our vision into reality. I'm grateful for their outstanding support and guidance throughout the process.",
+    name: 'Elizabeth Jean Thomas',
+    role: 'Founder - Speech Ally',
+  },
+  {
+    quote:
+      'ATITECH INNOVATION exceeded all our expectations with their professionalism and efficiency. Their understanding of our requirements was exceptional, and they consistently went above and beyond to deliver outstanding results.',
+    name: 'Ashish Kumar',
+    role: 'Director - Vibgyorweb',
+  },
+  {
+    quote:
+      "Working with ATITECH INNOVATION was an absolute pleasure throughout. In today's fiercely competitive market, finding a partner who truly understands your needs is invaluable, and ATITECH INNOVATION excels exceptionally in this regard.",
+    name: 'Shams Tabrez',
+    role: 'Director - Litmus Ink',
+  },
 ];
 
 const reasons = [
@@ -191,21 +268,6 @@ const faqs = [
     question: 'How do we start a project with ATITECH?',
     answer:
       'It starts with a discovery conversation. We learn about your goals, timeline, and current challenges, then propose a practical solution tailored to your needs.',
-  },
-];
-
-const aboutPillars = [
-  {
-    title: 'Strategy before screens',
-    description: 'Start with your business goals, audience, and priorities.',
-  },
-  {
-    title: 'Design with purpose',
-    description: 'Create clear, intuitive experiences shaped around real users.',
-  },
-  {
-    title: 'Built to keep growing',
-    description: 'Launch a strong foundation that can evolve with your needs.',
   },
 ];
 
@@ -330,6 +392,26 @@ function App() {
   });
   const [submitState, setSubmitState] = useState('idle');
   const [submitMessage, setSubmitMessage] = useState('');
+  const testimonialTrackRef = useRef(null);
+
+  const scrollTestimonials = (direction) => {
+    const track = testimonialTrackRef.current;
+    const firstCard = track?.querySelector('.testimonial-card');
+
+    if (!track || !firstCard) {
+      return;
+    }
+
+    const gap = Number.parseFloat(window.getComputedStyle(track).gap) || 0;
+    const distance = firstCard.getBoundingClientRect().width + gap;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      track.scrollLeft += direction * distance;
+      return;
+    }
+
+    track.scrollBy({ left: direction * distance, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -348,6 +430,71 @@ function App() {
     revealElements.forEach((element) => observer.observe(element));
 
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const timeline = document.querySelector('.story-timeline');
+
+    if (!timeline) {
+      return undefined;
+    }
+
+    const milestones = Array.from(timeline.querySelectorAll('.story-timeline-item'));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion) {
+      milestones.forEach((milestone) => milestone.classList.add('is-visible'));
+      timeline.style.setProperty('--timeline-progress', '1');
+      return undefined;
+    }
+
+    const milestoneObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            milestoneObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -10% 0px' },
+    );
+
+    milestones.forEach((milestone) => milestoneObserver.observe(milestone));
+
+    let animationFrame = 0;
+    const updateTimelineProgress = () => {
+      animationFrame = 0;
+      const { top, height } = timeline.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const start = viewportHeight * 0.78;
+      const range = height + viewportHeight * 0.56;
+      const progress = Math.max(0, Math.min(1, (start - top) / range));
+
+      timeline.style.setProperty('--timeline-progress', String(progress));
+    };
+
+    const scheduleProgressUpdate = () => {
+      if (!animationFrame) {
+        animationFrame = window.requestAnimationFrame(updateTimelineProgress);
+      }
+    };
+
+    const timelineResizeObserver = new ResizeObserver(scheduleProgressUpdate);
+    timelineResizeObserver.observe(timeline);
+    window.addEventListener('scroll', scheduleProgressUpdate, { passive: true });
+    window.addEventListener('resize', scheduleProgressUpdate);
+    document.addEventListener('visibilitychange', scheduleProgressUpdate);
+    updateTimelineProgress();
+
+    return () => {
+      milestoneObserver.disconnect();
+      timelineResizeObserver.disconnect();
+      window.removeEventListener('scroll', scheduleProgressUpdate);
+      window.removeEventListener('resize', scheduleProgressUpdate);
+      document.removeEventListener('visibilitychange', scheduleProgressUpdate);
+      window.cancelAnimationFrame(animationFrame);
+    };
   }, []);
 
   const handleInputChange = (event) => {
@@ -551,34 +698,73 @@ function App() {
           </div>
         </section>
 
-        <section className="section about-section reveal-on-scroll" id="about">
-          <div className="container about-grid">
-            <div className="about-content reveal-on-scroll">
-              <p className="eyebrow dark">About us</p>
-              <TypewriterText>
-                ATITECH INNOVATION builds premium digital systems for brands that want to grow with clarity.
-              </TypewriterText>
+        <section className="section story-section reveal-on-scroll" id="about">
+          <div className="container">
+            <div className="story-intro">
+              <p className="eyebrow dark">ATITECH INNOVATION</p>
+              <TypewriterText>Our Story</TypewriterText>
               <p>
-                ATITECH INNOVATION helps growing businesses bring their digital presence up to date. We plan and create responsive
-                websites, custom MERN applications, and intuitive user experiences, then support that work with practical SEO and
-                focused digital marketing. Every engagement starts with understanding your audience and what matters to your business.
+                ATITECH INNOVATION brings together a wide range of IT services, including ERP solutions, websites, app
+                development, support, and new digital projects. We believe in innovation at its best: understanding our
+                customers and the industry, while helping people build skills and grow. Our team is passionate about
+                accessible online learning and creating engaging experiences across desktops, tablets, and smartphones.
               </p>
-              <p>
-                From early planning through launch and ongoing improvements, you get a connected team focused on clear communication,
-                thoughtful design, reliable development, and support that continues beyond launch.
-              </p>
+            </div>
 
-              <div className="about-pillars">
-                {aboutPillars.map((pillar, index) => (
-                  <article key={pillar.title}>
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    <div>
-                      <h3>{pillar.title}</h3>
-                      <p>{pillar.description}</p>
-                    </div>
-                  </article>
-                ))}
+            <div className="story-values">
+              <article className="story-value-card">
+                <span className="story-value-icon"><i className="fa-solid fa-eye" aria-hidden="true" /></span>
+                <h3 className="eyebrow dark">Our Vision</h3>
+                <p>
+                  At ATITECH INNOVATION, our goal is to deliver premier web design, development, and marketing
+                  solutions that support our clients’ profitable online growth. We are dedicated to continually
+                  improving our work, customer service, technology, innovation, and commitment to every client.
+                </p>
+              </article>
+              <article className="story-value-card story-mission-card">
+                <span className="story-value-icon"><i className="fa-solid fa-compass" aria-hidden="true" /></span>
+                <h3 className="eyebrow dark">Our Mission</h3>
+                <p>
+                  We recognize the importance of staying at the forefront of today’s fast-changing digital world. We
+                  continually invest in our people, refine our processes, and embrace modern technologies to deliver
+                  excellent service. By adapting to evolving market trends and customer needs, we aim to be a trusted
+                  partner for businesses working to stay ahead.
+                </p>
+              </article>
+            </div>
+
+            <div className="story-journey">
+              <div className="story-journey-heading">
+                <p className="eyebrow">2024 — 2026</p>
+                <h2>A journey as dynamic as us</h2>
+                <p>Growing through ideas, learning, and meaningful digital work.</p>
               </div>
+              <ol className="story-timeline" aria-label="ATITECH journey from 2024 to 2026">
+                <li className="story-timeline-item story-timeline-item-left">
+                  <span>2024</span>
+                  <div className="story-timeline-card">
+                    <span className="story-timeline-index">01 / 03</span>
+                    <h3>Ideas take shape</h3>
+                    <p>Building a foundation around useful technology and customer needs.</p>
+                  </div>
+                </li>
+                <li className="story-timeline-item story-timeline-item-right">
+                  <span>2025</span>
+                  <div className="story-timeline-card">
+                    <span className="story-timeline-index">02 / 03</span>
+                    <h3>Growing together</h3>
+                    <p>Expanding our skills and creating better digital experiences.</p>
+                  </div>
+                </li>
+                <li className="story-timeline-item story-timeline-item-left">
+                  <span>2026</span>
+                  <div className="story-timeline-card">
+                    <span className="story-timeline-index">03 / 03</span>
+                    <h3>What's next</h3>
+                    <p>Continuing to innovate, learn, and help our partners move forward.</p>
+                  </div>
+                </li>
+              </ol>
             </div>
           </div>
         </section>
@@ -662,6 +848,66 @@ function App() {
                 >
                   <img src={client.image} alt={`Client ${client.serial} logo`} loading="lazy" />
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section testimonials-section" id="testimonials">
+          <div className="container">
+            <div className="testimonials-heading">
+              <div className="section-head center">
+                <p className="eyebrow dark">Testimonials</p>
+                <TypewriterText>Your Voice, Our Pride!</TypewriterText>
+                <p>
+                  Dive into the heartfelt accounts of our valued patrons. From life-changing experiences to exceptional
+                  service, their stories illuminate the essence of our commitment. Join our family of satisfied customers
+                  and witness firsthand the transformative power of our offerings. Your satisfaction is our greatest achievement!
+                </p>
+              </div>
+
+              <div className="testimonials-controls" aria-label="Testimonial slider controls">
+                <button
+                  className="testimonial-arrow"
+                  type="button"
+                  aria-label="Show previous testimonials"
+                  onClick={() => scrollTestimonials(-1)}
+                >
+                  <i className="fa-solid fa-arrow-left" aria-hidden="true" />
+                </button>
+                <button
+                  className="testimonial-arrow"
+                  type="button"
+                  aria-label="Show next testimonials"
+                  onClick={() => scrollTestimonials(1)}
+                >
+                  <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div
+              className="testimonial-track"
+              ref={testimonialTrackRef}
+              role="region"
+              aria-label="Customer testimonials"
+              aria-roledescription="carousel"
+              tabIndex={0}
+            >
+              {testimonials.map((testimonial, index) => (
+                <article
+                  className="testimonial-card"
+                  key={testimonial.name}
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} of ${testimonials.length}`}
+                >
+                  <i className="fa-solid fa-quote-left testimonial-quote-icon" aria-hidden="true" />
+                  <blockquote>{testimonial.quote}</blockquote>
+                  <div className="testimonial-author">
+                    <strong>{testimonial.name}</strong>
+                    {testimonial.role && <span>{testimonial.role}</span>}
+                  </div>
+                </article>
               ))}
             </div>
           </div>
@@ -768,7 +1014,7 @@ function App() {
 
               <a
                 className="primary-btn whatsapp-btn"
-                href={`https://wa.me/916395804360?text=${encodeURIComponent(`Hello Sir/Ma’am, I’m looking to get a professional website developed for my business. Could you please share your packages, pricing, and development process? Thank you.`)}`}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -799,14 +1045,14 @@ function App() {
               <div className="form-row">
                 <label>
                   <span>Company</span>
-                  <input type="text" name="company" value={formData.company} onChange={handleInputChange} placeholder="Company name" />
+                  <input type="text" name="company" value={formData.company} onChange={handleInputChange} placeholder="ATITECH" />
                 </label>
               </div>
 
               <div className="form-row">
                 <label>
                   <span>Project details</span>
-                  <textarea name="message" rows="5" value={formData.message} onChange={handleInputChange} placeholder="Tell us about your goals, timeline, and requirements" required />
+                  <textarea name="message" rows="5" wrap="soft" value={formData.message} onChange={handleInputChange} placeholder="ATITECH — Tell us about your goals, timeline, and requirements" required />
                 </label>
               </div>
 
@@ -883,6 +1129,16 @@ function App() {
           </div>
         </div>
       </footer>
+
+      <a
+        className="whatsapp-float"
+        href={whatsappUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat with ATITECH INNOVATION on WhatsApp"
+      >
+        <i className="fa-brands fa-whatsapp" aria-hidden="true" />
+      </a>
     </>
   );
 }
