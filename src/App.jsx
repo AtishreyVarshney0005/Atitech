@@ -16,6 +16,10 @@ import clientLogo24 from '../assets/Logo/24.jpg';
 import clientLogo25 from '../assets/Logo/25.jpg';
 import clientLogo26 from '../assets/Logo/26.jpeg';
 import clientLogo27 from '../assets/Logo/27.jpeg';
+import clientLogo31 from '../assets/Logo/31.jpeg';
+import clientLogo32 from '../assets/Logo/32.jpeg';
+import clientLogo33 from '../assets/Logo/33.png';
+import clientLogo34 from '../assets/Logo/34.jpeg';
 
 const whatsappUrl = `https://wa.me/916395804360?text=${encodeURIComponent(
   'Hello Sir/Ma’am, I’m looking to get a professional website developed for my business. Could you please share your packages, pricing, and development process? Thank you.',
@@ -113,6 +117,15 @@ const clientLogos = [
   { serial: 25, image: clientLogo25 },
   { serial: 26, image: clientLogo26 },
   { serial: 27, image: clientLogo27 },
+  { serial: 31, image: clientLogo31 },
+  { serial: 32, image: clientLogo32 },
+  { serial: 33, image: clientLogo33 },
+  { serial: 34, image: clientLogo34 },
+];
+
+const clientLogoRows = [
+  clientLogos.slice(0, 11),
+  clientLogos.slice(11, 21),
 ];
 
 const testimonials = [
@@ -839,19 +852,30 @@ function App() {
               <p>We’re proud to support these brands with thoughtful digital work.</p>
             </div>
 
-            <div className="client-logo-grid">
-              {clientLogos.map((client, index) => (
+            <div className="client-logo-marquee" aria-label="Client logos">
+              {clientLogoRows.map((row, rowIndex) => (
                 <div
-                  className="client-logo-card reveal-on-scroll"
-                  key={client.serial}
-                  style={{ transitionDelay: `${index * 50}ms` }}
+                  className={`client-logo-row ${rowIndex === 0 ? 'client-logo-row--ltr' : 'client-logo-row--rtl'}`}
+                  key={rowIndex}
                 >
-                  <img
-                    className={client.serial === 26 ? 'client-logo-image--padded' : undefined}
-                    src={client.image}
-                    alt={`Client ${client.serial} logo`}
-                    loading="lazy"
-                  />
+                  <div className="client-logo-track">
+                    {[0, 1].map((copyIndex) =>
+                      row.map((client) => (
+                        <div
+                          className="client-logo-card"
+                          key={`${rowIndex}-${copyIndex}-${client.serial}`}
+                          aria-hidden={copyIndex === 1 ? 'true' : undefined}
+                        >
+                          <img
+                            className={client.serial === 26 ? 'client-logo-image--padded' : undefined}
+                            src={client.image}
+                            alt={copyIndex === 0 ? `Client ${client.serial} logo` : ''}
+                            loading="lazy"
+                          />
+                        </div>
+                      )),
+                    )}
+                  </div>
                 </div>
               ))}
             </div>

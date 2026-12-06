@@ -1233,15 +1233,41 @@ p {
   background: linear-gradient(135deg, rgba(255, 110, 110, 0.07), rgba(255, 168, 122, 0.15));
 }
 
-.client-logo-grid {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+.client-logo-marquee {
+  display: flex;
+  flex-direction: column;
   gap: 18px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.client-logo-row {
+  width: 100%;
+  overflow: hidden;
+}
+
+.client-logo-track {
+  display: flex;
+  width: max-content;
+  gap: 18px;
+  will-change: transform;
+}
+
+.client-logo-row--ltr .client-logo-track {
+  animation: clientLogoLeftToRight 36s linear infinite;
+}
+
+.client-logo-row--rtl .client-logo-track {
+  animation: clientLogoRightToLeft 36s linear infinite;
+}
+
+.client-logo-row:hover .client-logo-track {
+  animation-play-state: paused;
 }
 
 .client-logo-card {
+  flex: 0 0 205px;
   display: grid;
-  grid-column: span 2;
   min-height: 150px;
   place-items: center;
   padding: 20px;
@@ -1253,12 +1279,22 @@ p {
   transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 }
 
-.client-logo-card:nth-last-child(2) {
-  grid-column: 4 / span 2;
+@keyframes clientLogoLeftToRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
-.client-logo-card:last-child {
-  grid-column: 6 / span 2;
+@keyframes clientLogoRightToLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .client-logo-card:hover {
@@ -1732,23 +1768,10 @@ textarea::placeholder {
   .story-values,
   .contact-grid,
   .feature-grid,
-  .client-logo-grid,
   .reasons-grid,
   .process-grid,
   .tech-grid {
     grid-template-columns: 1fr;
-  }
-
-  .client-logo-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .client-logo-card {
-    grid-column: span 2;
-  }
-
-  .client-logo-card:nth-last-child(-n+2) {
-    grid-column: auto;
   }
 
   .trusted-inner {
@@ -2263,27 +2286,10 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 
-  .client-logo-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
   .client-logo-card {
-    grid-column: span 2;
-  }
-
-  .client-logo-card {
+    flex-basis: 170px;
     min-height: 124px;
     padding: 14px;
-  }
-
-  .client-logo-card:nth-last-child(2) {
-    grid-column: span 2;
-  }
-
-  .client-logo-card:last-child {
-    grid-column: 1 / -1;
-    width: 50%;
-    justify-self: center;
   }
 
   .client-logo-card img {
