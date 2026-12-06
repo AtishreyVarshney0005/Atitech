@@ -367,6 +367,98 @@ p {
   transform: rotate(18deg);
 }
 
+.hero-background-light {
+  position: absolute;
+  z-index: 0;
+  top: 22%;
+  left: -10%;
+  width: clamp(90px, 18vw, 220px);
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(26, 166, 214, 0.7) 30%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(26, 166, 214, 0.7) 70%,
+    transparent
+  );
+  box-shadow: 0 0 14px 3px rgba(26, 166, 214, 0.3);
+  filter: blur(1px);
+  opacity: 1;
+  pointer-events: none;
+  animation: heroBackgroundLightSweep 12s linear infinite;
+}
+
+.hero-background-light:nth-of-type(2) {
+  animation-delay: -3s;
+}
+
+.hero-background-light:nth-of-type(3) {
+  animation-delay: -6s;
+}
+
+.hero-background-light:nth-of-type(4) {
+  animation-delay: -9s;
+}
+
+@keyframes heroBackgroundLightSweep {
+  0% {
+    left: -10%;
+    top: 22%;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  28% {
+    left: 110%;
+    top: 22%;
+    opacity: 1;
+  }
+  32% {
+    left: 110%;
+    top: 22%;
+    opacity: 0;
+  }
+  33% {
+    left: 110%;
+    top: 50%;
+    opacity: 0;
+  }
+  37% {
+    opacity: 1;
+  }
+  60% {
+    left: -10%;
+    top: 50%;
+    opacity: 1;
+  }
+  64% {
+    left: -10%;
+    top: 50%;
+    opacity: 0;
+  }
+  65% {
+    left: -10%;
+    top: 78%;
+    opacity: 0;
+  }
+  69% {
+    opacity: 1;
+  }
+  92% {
+    left: 110%;
+    top: 78%;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    left: 110%;
+    top: 78%;
+    opacity: 0;
+  }
+}
+
 .hero-grid {
   position: relative;
   z-index: 1;
@@ -488,7 +580,8 @@ p {
 
 .campaign-float {
   right: -3%;
-  bottom: 0;
+  bottom: -49px;
+  align-items: flex-start;
   animation-delay: -2s;
 }
 
@@ -520,6 +613,24 @@ p {
   white-space: nowrap;
 }
 
+.config-divider {
+  width: 100%;
+  height: 1px;
+  margin: 3px 0;
+  background: var(--line);
+}
+
+.config-code {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  color: var(--text-soft);
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.59rem;
+  line-height: 1.4;
+  white-space: pre;
+}
+
 .float-copy small {
   color: var(--text-soft);
   font-size: 0.67rem;
@@ -530,25 +641,6 @@ p {
   margin-left: 3px;
   color: var(--success);
 }
-
-.campaign-bars {
-  display: flex;
-  height: 28px;
-  align-items: flex-end;
-  gap: 3px;
-  margin-left: 3px;
-}
-
-.campaign-bars i {
-  width: 4px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #67d2ee, #1aa6d6);
-}
-
-.campaign-bars i:nth-child(1) { height: 10px; }
-.campaign-bars i:nth-child(2) { height: 17px; }
-.campaign-bars i:nth-child(3) { height: 13px; }
-.campaign-bars i:nth-child(4) { height: 25px; }
 
 .hero-visual .dashboard-card {
   z-index: 1;
@@ -639,13 +731,65 @@ p {
 }
 
 .stat-box {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   border-radius: var(--radius-md);
   padding: 16px;
   background: rgba(243, 249, 255, 0.88);
   border: 1px solid rgba(13, 110, 253, 0.1);
 }
 
+.stat-box::after {
+  position: absolute;
+  z-index: 0;
+  top: -50%;
+  bottom: -50%;
+  left: -80%;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.96) 44%,
+    rgba(103, 210, 238, 0.42) 58%,
+    transparent
+  );
+  content: '';
+  pointer-events: none;
+  transform: translateX(-180%) rotate(24deg);
+  animation: statBoxLightSweep 3.8s linear infinite alternate;
+}
+
+.stat-box:nth-child(2)::after {
+  animation-delay: 0.5s;
+}
+
+.stat-box:nth-child(3)::after {
+  animation-delay: 1s;
+}
+
+.stat-box:nth-child(4)::after {
+  animation-delay: 1.5s;
+}
+
+@keyframes statBoxLightSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-180%) rotate(24deg);
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(400%) rotate(24deg);
+  }
+}
+
 .stat-box span {
+  position: relative;
+  z-index: 1;
   display: block;
   margin-bottom: 8px;
   color: var(--text-soft);
@@ -653,6 +797,8 @@ p {
 }
 
 .stat-box strong {
+  position: relative;
+  z-index: 1;
   font-size: 1rem;
   line-height: 1.35;
   color: var(--text);
@@ -1938,7 +2084,7 @@ textarea::placeholder {
 
   .campaign-float {
     right: 0;
-    bottom: 2%;
+    bottom: calc(2% - 35px);
   }
 
   .dashboard-card {

@@ -574,9 +574,9 @@ function App() {
           <nav id="primary-navigation" className={`main-nav ${mobileMenuOpen ? 'mobile-open' : ''}`} aria-label="Main navigation">
             <a href="#home" onClick={() => setMobileMenuOpen(false)}>Home</a>
             <a href="#about" onClick={() => setMobileMenuOpen(false)}>About</a>
+            <a href="#clients" onClick={() => setMobileMenuOpen(false)}>Our Clients</a>
             <a href="#services" onClick={() => setMobileMenuOpen(false)}>Services</a>
             <a href="#technologies" onClick={() => setMobileMenuOpen(false)}>Technologies</a>
-            <a href="#clients" onClick={() => setMobileMenuOpen(false)}>Our Clients</a>
             <a href="#process" onClick={() => setMobileMenuOpen(false)}>Process</a>
             <a href="#faq" onClick={() => setMobileMenuOpen(false)}>FAQ</a>
             <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
@@ -588,6 +588,16 @@ function App() {
 
       <main>
         <section className="hero reveal-on-scroll" id="home">
+          <span className="hero-background-light" aria-hidden="true" />
+          <span className="hero-background-light" aria-hidden="true" />
+          <span className="hero-background-light" aria-hidden="true" />
+          <span className="hero-background-light" aria-hidden="true" />
+          <span className="hero-background-light" aria-hidden="true" />
+          <span className="hero-background-light" aria-hidden="true" />
+          <span className="hero-background-light" aria-hidden="true" />
+          <span className="hero-background-light" aria-hidden="true" />
+          <span className="hero-background-light" aria-hidden="true" />
+          <span className="hero-background-light" aria-hidden="true" />
           <div className="container hero-grid">
             <div className="hero-copy reveal-on-scroll">
               <div className="trust-badge">
@@ -690,9 +700,18 @@ function App() {
                 </div>
               </div>
               <div className="visual-float-card campaign-float" aria-hidden="true">
-                <span className="campaign-mark"><i className="fa-solid fa-bullhorn" /></span>
-                <span className="float-copy"><strong>Digital campaigns</strong><small>Plan · Reach · Measure</small></span>
-                <span className="campaign-bars"><i /><i /><i /><i /></span>
+                <span className="campaign-mark"><i className="fa-solid fa-microphone" /></span>
+                <div className="float-copy">
+                  <strong>atitech.config.js</strong>
+                  <span className="config-divider" />
+                  <pre className="config-code"><code>{`export const services = [
+  "Web Development",
+  "SEO",
+  "Digital Marketing",
+  "Social Media Handling",
+  "App Development",
+];`}</code></pre>
+                </div>
               </div>
             </div>
           </div>
@@ -782,6 +801,44 @@ function App() {
           </div>
         </section>
 
+        <section className="section clients-section" id="clients">
+          <div className="container">
+            <div className="section-head center">
+              <p className="eyebrow dark">Our clients</p>
+              <TypewriterText>Good work starts with good partnerships.</TypewriterText>
+              <p>We’re proud to support these brands with thoughtful digital work.</p>
+            </div>
+
+            <div className="client-logo-marquee" aria-label="Client logos">
+              {clientLogoRows.map((row, rowIndex) => (
+                <div
+                  className={`client-logo-row ${rowIndex === 0 ? 'client-logo-row--ltr' : 'client-logo-row--rtl'}`}
+                  key={rowIndex}
+                >
+                  <div className="client-logo-track">
+                    {[0, 1].map((copyIndex) =>
+                      row.map((client) => (
+                        <div
+                          className="client-logo-card"
+                          key={`${rowIndex}-${copyIndex}-${client.serial}`}
+                          aria-hidden={copyIndex === 1 ? 'true' : undefined}
+                        >
+                          <img
+                            className={client.serial === 26 ? 'client-logo-image--padded' : undefined}
+                            src={client.image}
+                            alt={copyIndex === 0 ? `Client ${client.serial} logo` : ''}
+                            loading="lazy"
+                          />
+                        </div>
+                      )),
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="section services-section" id="services">
           <div className="container">
             <div className="services-intro">
@@ -838,44 +895,6 @@ function App() {
                   style={{ transitionDelay: `${index * 40}ms` }}
                 >
                   <span>{tech}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section clients-section" id="clients">
-          <div className="container">
-            <div className="section-head center">
-              <p className="eyebrow dark">Our clients</p>
-              <TypewriterText>Good work starts with good partnerships.</TypewriterText>
-              <p>We’re proud to support these brands with thoughtful digital work.</p>
-            </div>
-
-            <div className="client-logo-marquee" aria-label="Client logos">
-              {clientLogoRows.map((row, rowIndex) => (
-                <div
-                  className={`client-logo-row ${rowIndex === 0 ? 'client-logo-row--ltr' : 'client-logo-row--rtl'}`}
-                  key={rowIndex}
-                >
-                  <div className="client-logo-track">
-                    {[0, 1].map((copyIndex) =>
-                      row.map((client) => (
-                        <div
-                          className="client-logo-card"
-                          key={`${rowIndex}-${copyIndex}-${client.serial}`}
-                          aria-hidden={copyIndex === 1 ? 'true' : undefined}
-                        >
-                          <img
-                            className={client.serial === 26 ? 'client-logo-image--padded' : undefined}
-                            src={client.image}
-                            alt={copyIndex === 0 ? `Client ${client.serial} logo` : ''}
-                            loading="lazy"
-                          />
-                        </div>
-                      )),
-                    )}
-                  </div>
                 </div>
               ))}
             </div>
